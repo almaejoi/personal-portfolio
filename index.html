@@ -109,7 +109,8 @@
             <p class="hero__greeting">Hello, I'm</p>
             <h1 class="hero__name">Almejoy C.<br><em>Ancero</em></h1>
             <!-- The <span> carries the green highlight, so it follows the text line by line -->
-            <p class="hero__title"><span class="hero__title-text">Aspiring Web Developer &amp; UI/UX Designer</span></p>
+            <!-- Typewriter: js/main.js types this text letter by letter (static when reduced motion is on) -->
+            <p class="hero__title" data-typewriter><span class="hero__title-text">Aspiring Web Developer &amp; UI/UX Designer</span></p>
             <p class="hero__intro">
                 A BSCS student exploring web development and
                 creating visually appealing, user-friendly
@@ -144,46 +145,52 @@
             <p class="section__label">About Me</p>
             <h2 class="section__title">Designing with <em>care</em> and curiosity.</h2>
         </header>
-        <!-- Three matching cards: side by side on desktop, stacked on tablets and phones -->
-        <div class="about__grid reveal">
-            <div class="about__body">
-                <article class="about__card">
-                    <h3 class="about__card-title">
-                        My Journey
-                    </h3>
+        <!-- Editorial layout: My Journey (wide, left) and What's Next (narrow, right) on desktop;
+             one column on tablets and phones, My Journey first -->
+        <div class="about__grid">
+            <article class="about__card about__card--journey reveal">
+                <p class="about__kicker"><span>01</span> My Journey</p>
+                <h3 class="about__card-title">A curious mind with a creative side.</h3>
+                <div class="about__text">
                     <p>
                         I'm a fourth-year Bachelor of Science in Computer Science (BSCS)
                         student at Biliran Province State University (BiPSU), School of
                         Technology and Computer Studies.
+                    </p>
+                    <p>
                         As I continue my journey in technology, I'm still exploring the
                         different opportunities that this field has to offer. Among the
                         things I've discovered, I particularly enjoy <strong>UI/UX design</strong>, where
                         I can express my creativity through designing interfaces and
                         creating user-friendly experiences.
                     </p>
-                </article>
-                <article class="about__card">
-                    <h3 class="about__card-title">
-                        Outside Academics
-                    </h3>
-                    <p>
-                        Outside academics, I enjoy watching anime, BL, K-dramas, C-dramas,
-                        and other kinds of shows. I'm also a K-pop fan, especially of <strong>NCT</strong>.
-                        I love exploring different stories, discovering new content, and
-                        supporting the artists I admire.
-                    </p>
-                </article>
-                <article class="about__card">
-                    <h3 class="about__card-title">
-                        What's Next
-                    </h3>
-                    <p>
-                        I'm still figuring out where my Computer Science journey will take
-                        me, but I'm open to learning, trying new things, and discovering
-                        where my interests can lead.
-                    </p>
-                </article>
-            </div>
+                </div>
+                <ul class="about__tags" aria-label="Interests">
+                    <li>UI/UX Design</li>
+                    <li>Web Development</li>
+                    <li>Creativity</li>
+                    <li>Continuous Learning</li>
+                </ul>
+            </article>
+
+            <article class="about__card about__card--next reveal">
+                <!-- Botanical line-art sprig (decoration only) -->
+                <svg class="about__sprig" viewBox="0 0 120 160" aria-hidden="true" focusable="false">
+                    <path d="M60 156 C58 120 62 84 74 52 C80 36 88 22 98 8"/>
+                    <path d="M61 128 C46 124 34 112 30 96 C46 98 58 110 61 128 Z"/>
+                    <path d="M63 104 C78 102 92 90 96 74 C80 74 66 86 63 104 Z"/>
+                    <path d="M67 80 C54 74 46 60 46 46 C60 52 68 64 67 80 Z"/>
+                    <path d="M74 56 C88 52 98 40 100 26 C86 30 76 42 74 56 Z"/>
+                    <path d="M46 96 L61 128 M80 86 L63 104 M52 56 L67 80 M90 38 L74 56"/>
+                </svg>
+                <p class="about__kicker"><span>02</span> What's Next</p>
+                <h3 class="about__card-title">Always room to grow.</h3>
+                <p class="about__text">
+                    I'm open to learning, exploring new opportunities, and discovering
+                    where my interests can lead.
+                </p>
+                <p class="about__signoff">Stay curious. Keep learning.</p>
+            </article>
         </div>
     </div>
 </section>

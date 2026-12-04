@@ -8,6 +8,7 @@
    6. Popups: certificate and project screenshot
    7. Footer year
    8. Dark / light mode
+   9. Typewriter title (Home)
    ========================================================================== */
 
    const header = document.getElementById('site-header');
@@ -345,3 +346,95 @@
        });
    }
    
+   
+   
+   /* 9. Typewriter title (Home)
+      Types "Aspiring Web Developer & UI/UX Designer" letter by letter, waits about
+      4 seconds, deletes it, and types it again.
+      The untyped letters stay in the line but invisible (see .hero__title-rest in the CSS),
+      so the title never changes size or wraps differently while it animates.
+      Screen readers get the full phrase once; with "reduce motion" on, the static text stays. */
+   const typeTitle = document.querySelector('[data-typewriter]');
+   const typeSource = typeTitle && typeTitle.querySelector('.hero__title-text');
+   
+   if (typeTitle && typeSource) {
+       const phrase = typeSource.textContent.trim();
+       const letters = Array.from(phrase);   // one item per visible character
+       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+   
+       const TYPE_SPEED = 75;        // ms per letter while typing
+       const DELETE_SPEED = 35;      // ms per letter while deleting
+       const HOLD_FULL = 4000;       // pause after the phrase is complete
+       const HOLD_EMPTY = 600;       // short pause before typing again
+   
+       let typed;
+       let rest;
+       let timer = null;
+   
+       function buildTypewriter() {
+           const spoken = document.createElement('span');
+           spoken.className = 'visually-hidden';
+           spoken.textContent = phrase;
+   
+           const visual = document.createElement('span');
+           visual.setAttribute('aria-hidden', 'true');
+   
+           typed = document.createElement('span');
+           typed.className = 'hero__title-text';   // keeps the green highlight
+           const cursor = document.createElement('span');
+           cursor.className = 'hero__cursor';
+           rest = document.createElement('span');
+           rest.className = 'hero__title-rest';
+   
+           visual.append(typed, cursor, rest);
+           typeTitle.replaceChildren(spoken, visual);
+       }
+   
+       function show(count) {
+           typed.textContent = letters.slice(0, count).join('');
+           rest.textContent = letters.slice(count).join('');
+       }
+   
+       function step(count, deleting) {
+           show(count);
+   
+           let next = count;
+           let wait;
+           if (!deleting && count < letters.length) {
+               next = count + 1;
+               wait = TYPE_SPEED;
+           } else if (!deleting) {
+               deleting = true;            // phrase complete: hold, then delete
+               wait = HOLD_FULL;
+           } else if (count > 0) {
+               next = count - 1;
+               wait = DELETE_SPEED;
+           } else {
+               deleting = false;           // empty: short pause, then type again
+               wait = HOLD_EMPTY;
+           }
+   
+           // The cursor blinks only while waiting
+           typeTitle.classList.toggle('is-typing', wait === TYPE_SPEED || wait === DELETE_SPEED);
+           timer = setTimeout(() => step(next, deleting), wait);
+       }
+   
+       function startTypewriter() {
+           buildTypewriter();
+           step(0, false);
+       }
+   
+       function stopTypewriter() {
+           clearTimeout(timer);
+           timer = null;
+           typeTitle.classList.remove('is-typing');
+           typeTitle.replaceChildren(typeSource);   // the original static title
+       }
+   
+       if (!reduceMotion.matches) startTypewriter();
+   
+       reduceMotion.addEventListener('change', (event) => {
+           if (event.matches) stopTypewriter();
+           else if (!timer) startTypewriter();
+       });
+   }
