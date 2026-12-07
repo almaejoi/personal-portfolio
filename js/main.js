@@ -362,8 +362,8 @@
        const letters = Array.from(phrase);   // one item per visible character
        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
    
-       const TYPE_SPEED = 75;        // ms per letter while typing
-       const DELETE_SPEED = 35;      // ms per letter while deleting
+       const TYPE_SPEED = 30;        // ms per letter while typing
+       const DELETE_SPEED = 30;      // ms per letter while deleting
        const HOLD_FULL = 4000;       // pause after the phrase is complete
        const HOLD_EMPTY = 600;       // short pause before typing again
    
